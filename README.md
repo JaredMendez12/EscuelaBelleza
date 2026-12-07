@@ -1,6 +1,6 @@
 # EscuelaBelleza — sistema de gestión escolar (AX)
 
-Sistema completo para una escuela de belleza y formación técnica: una **API REST en Laravel** (raíz del repositorio) y una **app móvil en Flutter** (carpeta [`app/`](app/)) para gestionar especialidades, materias, inscripciones, calificaciones, horarios, asistencias, justificantes y pagos, con permisos distintos para administrador, maestro y estudiante.
+Sistema completo para una escuela de belleza y formación técnica: una **API REST en Laravel** (raíz del repositorio) y una **app móvil en Flutter** (carpeta [`app_movil/`](app_movil/)) para gestionar especialidades, materias, inscripciones, calificaciones, horarios, asistencias, justificantes y pagos, con permisos distintos para administrador, maestro y estudiante.
 
 ## Características
 
@@ -26,10 +26,10 @@ La app inicia sesión contra la API, guarda el token de forma segura y abre un p
 - **Maestro:** sus clases, horario, pase de lista, calificaciones y revisión de justificantes.
 - **Estudiante:** inicio, situación académica, calificaciones, justificantes, estado de cuenta y perfil.
 
-Para correrla, levanta la API y ajusta `baseUrl` en `app/lib/core/api_constants.dart` (`10.0.2.2` apunta a tu computadora desde el emulador de Android):
+Para correrla, levanta la API y ajusta `baseUrl` en `app_movil/lib/core/api_constants.dart` (`10.0.2.2` apunta a tu computadora desde el emulador de Android):
 
 ```bash
-cd app
+cd app_movil
 flutter pub get
 flutter run
 ```
