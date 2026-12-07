@@ -1,0 +1,5 @@
+package com.uvp.ax.ax_app
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()

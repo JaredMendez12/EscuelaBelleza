@@ -1,6 +1,6 @@
-# EscuelaBelleza — API de gestión escolar (AX)
+# EscuelaBelleza — sistema de gestión escolar (AX)
 
-API REST para una escuela de belleza y formación técnica: especialidades, materias, inscripciones, calificaciones, horarios, asistencias, justificantes y pagos, con permisos distintos para administrador, maestro y estudiante.
+Sistema completo para una escuela de belleza y formación técnica: una **API REST en Laravel** (raíz del repositorio) y una **app móvil en Flutter** (carpeta [`app/`](app/)) para gestionar especialidades, materias, inscripciones, calificaciones, horarios, asistencias, justificantes y pagos, con permisos distintos para administrador, maestro y estudiante.
 
 ## Características
 
@@ -13,9 +13,28 @@ API REST para una escuela de belleza y formación técnica: especialidades, mate
 
 ## Tecnologías
 
-PHP 8.2 · Laravel 12 · Sanctum · Eloquent · MySQL / SQLite
+| Parte | Herramientas |
+| --- | --- |
+| API | PHP 8.2, Laravel 12, Sanctum, Eloquent, MySQL / SQLite |
+| App móvil | Flutter, Dart, Provider, Dio, Hive, flutter_secure_storage, fl_chart |
 
-## Ejecutar en local
+## App móvil (Flutter)
+
+La app inicia sesión contra la API, guarda el token de forma segura y abre un panel distinto según el rol:
+
+- **Administrador:** usuarios, especialidades y materias, supervisión académica, calificaciones, asistencias, justificantes, pagos y finanzas.
+- **Maestro:** sus clases, horario, pase de lista, calificaciones y revisión de justificantes.
+- **Estudiante:** inicio, situación académica, calificaciones, justificantes, estado de cuenta y perfil.
+
+Para correrla, levanta la API y ajusta `baseUrl` en `app/lib/core/api_constants.dart` (`10.0.2.2` apunta a tu computadora desde el emulador de Android):
+
+```bash
+cd app
+flutter pub get
+flutter run
+```
+
+## Ejecutar la API en local
 
 ```bash
 composer install
